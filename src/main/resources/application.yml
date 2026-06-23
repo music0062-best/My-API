@@ -1,0 +1,34 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:librarydb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true          # http://localhost:8080/h2-console 에서 DB 직접 조회 가능
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop  # 앱 시작 시 테이블 생성, 종료 시 삭제
+    show-sql: true           # 실행되는 SQL을 콘솔에 출력 (학습용)
+    defer-datasource-initialization: true  # data.sql이 JPA 스키마 생성 후 실행되도록 보장
+    properties:
+      hibernate:
+        format_sql: true     # SQL을 보기 좋게 포맷팅
+
+  sql:
+    init:
+      mode: always           # data.sql 실행 허용
+
+# Swagger UI 설정
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html   # http://localhost:8080/swagger-ui.html
+  api-docs:
+    path: /api-docs
+
+server:
+  port: 8080
